@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio copy, links and project data live in `src/content/site.ts`; section components in `src/components/site/` only render it. Why: one place to update facts.
+- Never add technologies, statistics, awards or other facts about the owner that he did not provide. Why: the portfolio must stay truthful.
+- The contact form saves through the `submitContact` server function into `contact_submissions` (server-side insert only, no visitor read access) and then notifies the project owner. Why: messages must never be lost or exposed.
