@@ -10,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { profile } from "@/content/site";
-import { contactSchema, type ContactField } from "@/lib/contact";
+import { contactSchema, type ContactField, type ContactInput } from "@/lib/contact";
+import { deliverContact, sendWithEmailJs } from "@/lib/contact-delivery";
 import { submitContact } from "@/lib/contact.functions";
 
 import { Reveal } from "./Reveal";
@@ -37,15 +38,16 @@ export function Contact() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
-  const send = useServerFn(submitContact);
+  const save = useServerFn(submitContact);
 
   const mutation = useMutation({
-    mutationFn: send,
-    onSuccess: (result) => {
-      if (!result.ok) {
-        toast.error("Your message couldn't be sent. Please try again.");
-        return;
-      }
+    // Saved to the site's inbox and emailed through EmailJS at the same time.
+    mutationFn: (input: ContactInput) =>
+      deliverContact(input, {
+        save: async (data) => (await save({ data })).ok,
+        email: sendWithEmailJs,
+      }),
+    onSuccess: () => {
       setSent(true);
       setValues(empty);
       toast.success("Message sent. Thank you for reaching out!");
@@ -84,7 +86,7 @@ export function Contact() {
       return;
     }
     setErrors({});
-    mutation.mutate({ data: parsed.data });
+    mutation.mutate(parsed.data);
   };
 
   const errorProps = (field: ContactField) =>

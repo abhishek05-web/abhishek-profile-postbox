@@ -15,8 +15,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/peraka-abhishek-9a67b03b8",
   github: "https://github.com/abhishek05-web",
   tagline: "Building Ideas. Creating Impact. Embracing Innovation.",
-  // Set to the photo's URL once the real profile picture is provided.
-  photoUrl: null as string | null,
+  // The owner's real profile picture.
+  photoUrl: "https://i.postimg.cc/25B71Qpp/photo.jpg" as string | null,
 };
 
 export const navLinks = [

@@ -33,4 +33,4 @@ use the editor.
 
 - All portfolio copy, links and project data live in `src/content/site.ts`; section components in `src/components/site/` only render it. Why: one place to update facts.
 - Never add technologies, statistics, awards or other facts about the owner that he did not provide. Why: the portfolio must stay truthful.
-- The contact form saves through the `submitContact` server function into `contact_submissions` (server-side insert only, no visitor read access) and then notifies the project owner. Why: messages must never be lost or exposed.
+- The contact form saves through the `submitContact` server function into `contact_submissions` (server-side insert only, no visitor read access) and then notifies the project owner; in parallel the browser emails it to the owner through EmailJS (`src/lib/contact-delivery.ts`), and the form succeeds when either channel takes it. Why: messages must never be lost or exposed, and the owner wants them in his Gmail.
